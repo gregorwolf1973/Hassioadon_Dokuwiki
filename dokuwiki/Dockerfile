@@ -14,6 +14,10 @@ RUN apk add --no-cache \
     php83-ctype \
     php83-zip \
     php83-fileinfo \
+    php83-curl \
+    php83-pdo \
+    php83-pdo_sqlite \
+    php83-sqlite3 \
     wget
 
 # DokuWiki-Version: Mitgelieferte Plugins, Standard-Template und Standard-Konfiguration gleicht run.sh bei jedem Start

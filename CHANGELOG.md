@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6
+
+- PHP-Erweiterungen `pdo`, `pdo_sqlite`, `sqlite3` und `curl` ergänzt. Ohne sie meldete jede Seite „PDO SQLite support
+  missing in this PHP install – The sqlite plugin will not work“, sobald das Plugin `sqlite` installiert war (etwa als
+  Voraussetzung für `dokullm`), und `dokullm` hätte ohne curl keine Anfragen senden können.
+
 ## 1.0.5
 
 - DokuWiki 2024-02-06b → **2026-07-14c „Mort“**.
