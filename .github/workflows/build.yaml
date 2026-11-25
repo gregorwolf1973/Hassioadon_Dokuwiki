@@ -1,0 +1,13 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    paths: ["dokuwiki/**"]
+  workflow_dispatch:
+jobs:
+  dokuwiki:
+    permissions: {contents: read, packages: write}
+    uses: gregorwolf1973/ha-addons/.github/workflows/build-addon.yaml@main
+    with:
+      addon: "dokuwiki"
+      image: "ghcr.io/gregorwolf1973/{arch}-addon-dokuwiki"
