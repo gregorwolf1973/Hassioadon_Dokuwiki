@@ -22,7 +22,7 @@ RUN apk add --no-cache \
 
 # DokuWiki-Version: Mitgelieferte Plugins, Standard-Template und Standard-Konfiguration gleicht run.sh bei jedem Start
 # mit dieser Version ab, damit sie zum Kern passen.
-ARG DOKUWIKI_VERSION=2026-07-14c
+ARG DOKUWIKI_VERSION=2026-07-14d
 
 RUN wget -q https://github.com/dokuwiki/dokuwiki/releases/download/release-${DOKUWIKI_VERSION}/dokuwiki-${DOKUWIKI_VERSION}.tgz -O /tmp/dokuwiki.tgz \
     && mkdir -p /var/www/dokuwiki \
