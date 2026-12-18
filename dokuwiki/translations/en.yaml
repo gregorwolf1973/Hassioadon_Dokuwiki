@@ -1,0 +1,4 @@
+configuration:
+  upload_max_mb:
+    name: Maximum upload size (MB)
+    description: Largest file that can be uploaded in the media manager.

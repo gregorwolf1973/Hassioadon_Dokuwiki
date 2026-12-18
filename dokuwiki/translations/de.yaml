@@ -1,0 +1,4 @@
+configuration:
+  upload_max_mb:
+    name: Maximale Upload-Größe (MB)
+    description: Größte Datei, die im Medienmanager hochgeladen werden kann.

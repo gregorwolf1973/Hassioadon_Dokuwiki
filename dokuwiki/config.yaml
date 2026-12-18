@@ -1,6 +1,6 @@
 name: "DokuWiki"
 description: "DokuWiki running as a Home Assistant Add-on"
-version: "1.0.8"
+version: "1.0.9"
 image: ghcr.io/gregorwolf1973/{arch}-addon-dokuwiki
 url: "https://github.com/gregorwolf1973/Hassioadon_Dokuwiki"
 slug: "dokuwiki"
@@ -15,6 +15,8 @@ ports_description:
 map:
   - share:rw
 host_network: false
-options: {}
-schema: {}
+options:
+  upload_max_mb: 100
+schema:
+  upload_max_mb: int(1,2048)
 webui: http://[HOST]:[PORT:8080]

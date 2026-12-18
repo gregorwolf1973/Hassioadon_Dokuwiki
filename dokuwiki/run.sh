@@ -72,6 +72,18 @@ ln -sf /share/dokuwiki/plugins /var/www/dokuwiki/lib/plugins
 # nginx braucht /run/nginx fuer die PID-Datei (wird im Container nicht automatisch angelegt)
 mkdir -p /run/nginx
 
+# Upload-Grenze aus der Add-on-Option (Standard 100 MB). PHP und nginx erlauben ab Werk nur 2 MB bzw. 1 MB.
+UPLOAD_MB=$(jq -r '.upload_max_mb // 100' /data/options.json 2>/dev/null || echo 100)
+case "$UPLOAD_MB" in ''|*[!0-9]*) UPLOAD_MB=100 ;; esac
+BODY_MB=$((UPLOAD_MB + 8))
+cat > /etc/php83/conf.d/99-dokuwiki-upload.ini <<EOF
+upload_max_filesize = ${UPLOAD_MB}M
+post_max_size = ${BODY_MB}M
+max_input_time = 300
+EOF
+sed -i "s/client_max_body_size [0-9]*M;/client_max_body_size ${BODY_MB}M;/" /etc/nginx/nginx.conf
+echo "[dokuwiki] Upload-Grenze: ${UPLOAD_MB} MB"
+
 # PHP-FPM starten
 php-fpm83 -D
 
